@@ -1,6 +1,7 @@
 import type { LandingNewUseCaseShapeKind } from "@/lib/landingNewUseCaseSolids"
 import {
   CLIENT_SERVICES_HREF,
+  DOCS_BASE_HREF,
   LANDING_MARKETING_CONTACT_HREF,
 } from "@/lib/siteNav"
 
@@ -48,6 +49,8 @@ export const HERO = {
 
 export type Vertical = {
   index: string
+  /** In-page anchor on the offering card (`/#…`). */
+  anchorId?: string
   name: string
   descriptor: string
   audience: string
@@ -74,10 +77,22 @@ export const WHAT_WE_DO = {
     },
     {
       index: "02",
+      anchorId: "distribution",
+      name: "Ryle Distribution",
+      descriptor: "Wallets and distribution",
+      audience: "For issuers, platforms and brands.",
+      body: "Put your assets in your users' hands with a wallet under your brand: onboarding, KYC, holding, transfers and payments, with the rules and limits you set.",
+      cta: {
+        label: "Explore the white-label wallet",
+        href: `${DOCS_BASE_HREF}/build/white-label-wallet`,
+      },
+    },
+    {
+      index: "03",
       name: "Ryle Client Services",
       descriptor: "Digital-asset products for companies",
       audience: "For fintechs, corporates and brands.",
-      body: "Your own stablecoin, wallet, cross-border payments or card program, integrated into the product you already run.",
+      body: "Your own stablecoin, cross-border payments or card program, integrated into the product you already run.",
       cta: { label: "Explore Client Services", href: CLIENT_SERVICES_HREF },
     },
   ] satisfies readonly Vertical[],

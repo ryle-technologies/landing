@@ -55,7 +55,7 @@ export const DEFAULT_SITE_TITLE =
 
 /** Default meta description (≤155 chars for SERP snippets). */
 export const DEFAULT_SITE_DESCRIPTION =
-  "Ryle connects institutional finance with decentralized technology. For institutions that issue assets, and companies that build products with them.";
+  "Ryle connects institutional finance with decentralized technology. Issuance, distribution and client services for institutions and companies building digital-asset products.";
 
 /** `/client-services` title (the product landing that used to be `/`). */
 export const CLIENT_SERVICES_TITLE =
