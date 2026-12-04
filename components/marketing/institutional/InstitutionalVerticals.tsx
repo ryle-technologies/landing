@@ -46,44 +46,34 @@ function splitAcross(cols: number, parts: number) {
   return Array.from({ length: parts }, (_, i) => base + (i < rem ? 1 : 0))
 }
 
-/**
- * Desktop: row 1 — Issuance and Distribution in two equal columns; row 2 —
- * Client Services full width. Mobile: natural stack order (cols < minCols).
- */
-function verticalLayout(position: number, cols: number, stacked: boolean) {
+/** Two equal columns on desktop; natural stack when the grid is narrow. */
+function pairColumnLayout(slot: 0 | 1, cols: number, stacked: boolean) {
   if (stacked) {
-    return {
-      span: cols,
-      colStart: undefined as number | undefined,
-      rowStart: undefined as number | undefined,
-    }
+    return { span: cols, colStart: undefined as number | undefined }
   }
   const [leftSpan, rightSpan] = splitAcross(cols, 2)
-  if (position === 0) {
-    return { span: leftSpan, colStart: 1, rowStart: 1 }
-  }
-  if (position === 1) {
-    return { span: rightSpan, colStart: leftSpan + 1, rowStart: 1 }
-  }
-  return { span: cols, colStart: 1, rowStart: 2 }
+  return slot === 0
+    ? { span: leftSpan, colStart: 1 as number | undefined }
+    : { span: rightSpan, colStart: leftSpan + 1 }
 }
 
 function VerticalCard({
   vertical,
-  position,
+  span,
+  colStart,
+  stacked,
 }: {
   vertical: Vertical
-  position: number
+  span: number
+  colStart?: number
+  stacked: boolean
 }) {
-  const { cols, stacked } = useLatticeGrid()
-  const { span, colStart, rowStart } = verticalLayout(position, cols, stacked)
   const titleId = `institutional-vertical-${vertical.index}`
 
   return (
     <LatticeCell
       cols={span}
       colStart={colStart}
-      rowStart={rowStart}
       minRows={stacked ? VERTICAL_MIN_ROWS_STACKED : VERTICAL_MIN_ROWS}
     >
       <article
@@ -113,11 +103,41 @@ function VerticalCard({
   )
 }
 
+function VerticalPairCard({
+  vertical,
+  slot,
+}: {
+  vertical: Vertical
+  slot: 0 | 1
+}) {
+  const { cols, stacked } = useLatticeGrid()
+  const { span, colStart } = pairColumnLayout(slot, cols, stacked)
+  return (
+    <VerticalCard
+      vertical={vertical}
+      span={span}
+      colStart={colStart}
+      stacked={stacked}
+    />
+  )
+}
+
+function VerticalFullCard({ vertical }: { vertical: Vertical }) {
+  const { cols, stacked } = useLatticeGrid()
+  return (
+    <VerticalCard
+      vertical={vertical}
+      span={cols}
+      stacked={stacked}
+    />
+  )
+}
+
 /**
  * The firm in one picture: three offerings chosen by who the client is.
  */
 export function InstitutionalVerticals() {
-  const verticals = WHAT_WE_DO.verticals
+  const [issuance, distribution, clientServices] = WHAT_WE_DO.verticals
 
   return (
     <LatticeSection
@@ -140,13 +160,11 @@ export function InstitutionalVerticals() {
         minCols={VERTICALS_MIN_COLS}
         equalRows
       >
-        {verticals.map((vertical, index) => (
-          <VerticalCard
-            key={vertical.index}
-            vertical={vertical}
-            position={index}
-          />
-        ))}
+        <VerticalPairCard vertical={issuance} slot={0} />
+        <VerticalPairCard vertical={distribution} slot={1} />
+      </LatticeGrid>
+      <LatticeGrid className={LATTICE_SPACE.blockTight} minCols={VERTICALS_MIN_COLS}>
+        <VerticalFullCard vertical={clientServices} />
       </LatticeGrid>
     </LatticeSection>
   )

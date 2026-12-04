@@ -83,7 +83,7 @@ export const WHAT_WE_DO = {
       audience: "For issuers, platforms and brands.",
       body: "Put your assets in your users' hands with a wallet under your brand: onboarding, KYC, holding, transfers and payments, with the rules and limits you set.",
       cta: {
-        label: "Explore the white-label wallet",
+        label: "Explore white-label wallet",
         href: `${DOCS_BASE_HREF}/build/white-label-wallet`,
       },
     },
