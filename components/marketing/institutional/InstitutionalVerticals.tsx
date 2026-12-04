@@ -22,7 +22,7 @@ import { LATTICE_SPACE } from "@/lib/landingLattice"
 
 const HEADING_ID = "institutional-what-we-do-heading"
 
-/** Three cards in a stagger need four cells each. Below that they stack. */
+/** Issuance + Distribution side by side need six cells each. Below that they stack. */
 const VERTICALS_MIN_COLS = 12
 /** Close to the measured card so the SSR height does not jump. */
 const VERTICAL_MIN_ROWS = 6
@@ -46,12 +46,11 @@ function splitAcross(cols: number, parts: number) {
   return Array.from({ length: parts }, (_, i) => base + (i < rem ? 1 : 0))
 }
 
-function verticalLayout(
-  position: number,
-  count: number,
-  cols: number,
-  stacked: boolean,
-) {
+/**
+ * Desktop: row 1 — Issuance and Distribution in two equal columns; row 2 —
+ * Client Services full width. Mobile: natural stack order (cols < minCols).
+ */
+function verticalLayout(position: number, cols: number, stacked: boolean) {
   if (stacked) {
     return {
       span: cols,
@@ -59,23 +58,25 @@ function verticalLayout(
       rowStart: undefined as number | undefined,
     }
   }
-  const spans = splitAcross(cols, count)
-  const span = spans[position] ?? Math.floor(cols / count)
-  const colStart = 1 + spans.slice(0, position).reduce((sum, n) => sum + n, 0)
-  return { span, colStart, rowStart: 1 }
+  const [leftSpan, rightSpan] = splitAcross(cols, 2)
+  if (position === 0) {
+    return { span: leftSpan, colStart: 1, rowStart: 1 }
+  }
+  if (position === 1) {
+    return { span: rightSpan, colStart: leftSpan + 1, rowStart: 1 }
+  }
+  return { span: cols, colStart: 1, rowStart: 2 }
 }
 
 function VerticalCard({
   vertical,
   position,
-  count,
 }: {
   vertical: Vertical
   position: number
-  count: number
 }) {
   const { cols, stacked } = useLatticeGrid()
-  const { span, colStart, rowStart } = verticalLayout(position, count, cols, stacked)
+  const { span, colStart, rowStart } = verticalLayout(position, cols, stacked)
   const titleId = `institutional-vertical-${vertical.index}`
 
   return (
@@ -144,7 +145,6 @@ export function InstitutionalVerticals() {
             key={vertical.index}
             vertical={vertical}
             position={index}
-            count={verticals.length}
           />
         ))}
       </LatticeGrid>
