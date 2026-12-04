@@ -31,6 +31,7 @@ export const CLIENT_SERVICES_HREF = "/client-services" as const
 export const HOME_SECTION_HREFS = {
   whatWeDo: "/#what-we-do",
   issuance: "/#issuance",
+  distribution: "/#distribution",
   solutions: "/#solutions",
   whyRyle: "/#why-ryle",
 } as const
@@ -43,6 +44,7 @@ export type SiteNavLink = {
 /** Primary navigation, shared by `/` and `/client-services`. */
 export const SITE_NAV_LINKS: readonly SiteNavLink[] = [
   { label: "Issuance", href: HOME_SECTION_HREFS.issuance },
+  { label: "Distribution", href: HOME_SECTION_HREFS.distribution },
   { label: "Client Services", href: CLIENT_SERVICES_HREF },
 ]
 
@@ -204,6 +206,7 @@ export const FOOTER_SITE_COLUMNS: FooterNavColumn[] = [
     links: [
       { label: "What we do", href: HOME_SECTION_HREFS.whatWeDo },
       { label: "Ryle Issuance", href: HOME_SECTION_HREFS.issuance },
+      { label: "Ryle Distribution", href: HOME_SECTION_HREFS.distribution },
       { label: "Ryle Client Services", href: CLIENT_SERVICES_HREF },
     ],
   },

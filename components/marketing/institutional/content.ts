@@ -1,6 +1,7 @@
 import type { LandingNewUseCaseShapeKind } from "@/lib/landingNewUseCaseSolids"
 import {
   CLIENT_SERVICES_HREF,
+  DOCS_BASE_HREF,
   LANDING_MARKETING_CONTACT_HREF,
 } from "@/lib/siteNav"
 
@@ -48,6 +49,8 @@ export const HERO = {
 
 export type Vertical = {
   index: string
+  /** In-page anchor on the offering card (`/#…`). */
+  anchorId?: string
   name: string
   descriptor: string
   audience: string
@@ -66,7 +69,7 @@ export const WHAT_WE_DO = {
       name: "Ryle Issuance",
       descriptor: "Asset tokenization",
       audience: "For issuers, asset managers and financial institutions.",
-      body: "We design the instrument with you, build the infrastructure that issues and records it, connect it to payments and distribution, and support its operation.",
+      body: "We design tokenized assets and stablecoins with you, build the infrastructure that issues and records them, connect them to payments and distribution, and support their operation.",
       cta: {
         label: "Talk to us",
         href: LANDING_MARKETING_CONTACT_HREF,
@@ -74,10 +77,22 @@ export const WHAT_WE_DO = {
     },
     {
       index: "02",
+      anchorId: "distribution",
+      name: "Ryle Distribution",
+      descriptor: "Wallets and distribution",
+      audience: "For issuers, platforms and brands.",
+      body: "Put your assets in your users' hands with a wallet under your brand: onboarding, KYC, holding, transfers and payments, with the rules and limits you set.",
+      cta: {
+        label: "Explore white-label wallet",
+        href: `${DOCS_BASE_HREF}/build/white-label-wallet`,
+      },
+    },
+    {
+      index: "03",
       name: "Ryle Client Services",
       descriptor: "Digital-asset products for companies",
       audience: "For fintechs, corporates and brands.",
-      body: "Your own stablecoin, wallet, cross-border payments or card program, integrated into the product you already run.",
+      body: "Cross-border payments, card programs and custom digital-asset products, integrated into the product you already run.",
       cta: { label: "Explore Client Services", href: CLIENT_SERVICES_HREF },
     },
   ] satisfies readonly Vertical[],
@@ -213,11 +228,11 @@ export const CLIENT_SERVICES = {
   kicker: "Ryle Client Services",
   titleLines: ["The same infrastructure,"],
   titleAccent: "inside your product",
-  body: "Companies work with our Client Services team to launch their own stablecoin, wallet, cross-border payments or card program. We integrate the platform into the product you already run, so you go live in weeks without building the infrastructure yourself.",
+  body: "Companies work with our Client Services team to launch cross-border payments, card programs and custom digital-asset products. We integrate the platform into the product you already run, so you go live in weeks without building the infrastructure yourself.",
   cta: { label: "Explore Client Services", href: CLIENT_SERVICES_HREF },
   /** Labels from the Client Services use-case pool shown as a preview. */
   previewLabels: [
-    "Your own stablecoin",
+    "Pay per request",
     "Wallet inside your app",
     "Cross-border payments",
     "Your own card",

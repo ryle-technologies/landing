@@ -43,13 +43,13 @@ const HERO_TITLE = "With Ryle\nClient Services,\nship your own"
 const HERO_TITLE_TWO_LINE = HERO_TITLE
 
 const HERO_ROTATING_WORDS = [
-  "stablecoin",
-  "wallet",
+  "payments",
   "cross-border",
   "cards",
   "digital asset",
-  "payments",
+  "card program",
   "cashback",
+  "payouts",
 ] as const
 
 const HERO_CTA_LABEL = "Talk to us"
@@ -61,7 +61,7 @@ const HERO_CTA_LABEL = "Talk to us"
 const HERO_SUBLINE_LEAD = "Digital-asset products for companies."
 
 const HERO_SUBLINE =
-  "Issue assets, move money in seconds, and put payments and cards inside your product."
+  "Move money in seconds, and put cross-border payments, card programs and custom digital-asset products inside your product."
 
 const { subline: HERO_SUBLINE_DELAY_S, cta: HERO_CTA_DELAY_S } =
   landingHeroIntroDelays(HERO_TITLE, HERO_ROTATING_WORDS[0])

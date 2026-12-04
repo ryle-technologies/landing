@@ -55,15 +55,15 @@ export const DEFAULT_SITE_TITLE =
 
 /** Default meta description (≤155 chars for SERP snippets). */
 export const DEFAULT_SITE_DESCRIPTION =
-  "Ryle connects institutional finance with decentralized technology. For institutions that issue assets, and companies that build products with them.";
+  "Ryle connects institutional finance with decentralized technology. Issuance, distribution and client services for institutions and companies building digital-asset products.";
 
 /** `/client-services` title (the product landing that used to be `/`). */
 export const CLIENT_SERVICES_TITLE =
-  "Ryle Client Services · Your own stablecoin, wallet, payments and cards";
+  "Ryle Client Services · Payments, cards and custom digital-asset products";
 
 /** `/client-services` meta description (≤155 chars for SERP snippets). */
 export const CLIENT_SERVICES_DESCRIPTION =
-  "Modular financial infrastructure for companies: stablecoins, wallets, cross-border payments and cards, live in weeks. Runs in your cloud. Private by default.";
+  "Modular financial infrastructure for companies: cross-border payments, card programs and custom digital-asset products, live in weeks. Runs in your cloud. Private by default.";
 
 /** Alt text for the static default share card (`app/opengraph-image.png`). */
 export const DEFAULT_OG_IMAGE_ALT = "Ryle — Build and scale digital assets";

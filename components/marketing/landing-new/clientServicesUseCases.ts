@@ -132,6 +132,7 @@ const POOL: readonly Omit<LandingNewProductsCarouselItem, "cta">[] = [
  * so the expanded tile points there.
  */
 const ISSUANCE_USE_CASE_LABELS: ReadonlySet<string> = new Set([
+  "Your own stablecoin",
   "Tokenized real estate",
   "Tokenized commodities",
   "Fund and trust shares",
