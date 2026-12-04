@@ -1,12 +1,11 @@
 import type { MetadataRoute } from "next";
-import { BRAND_THEME_LIGHT } from "@/lib/metadata";
+import { BRAND_THEME_LIGHT, CLIENT_SERVICES_DESCRIPTION } from "@/lib/metadata";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Ryle",
     short_name: "Ryle",
-    description:
-      "Modular financial infrastructure for companies: stablecoins, wallets, cross-border payments and cards, live in weeks. Runs in your cloud. Private by default.",
+    description: CLIENT_SERVICES_DESCRIPTION,
     start_url: "/",
     display: "standalone",
     background_color: BRAND_THEME_LIGHT,
